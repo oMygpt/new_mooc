@@ -1,0 +1,15 @@
+{
+  "course_id": "macro-econ-5",
+  "title": "Macroeconomics: Crash Course Economics #5",
+  "topic": "宏观经济学入门",
+  "language": "en",
+  "duration_seconds": 808,
+  "channel": "",
+  "description": "",
+  "provider": "local",
+  "video_id": null,
+  "video_url": "/static/videos/macro-econ-5.mp4",
+  "subtitles": [
+    { "src": "/static/videos/macro-econ-5.en.vtt", "lang": "en", "label": "English", "default": true }
+  ]
+}

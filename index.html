@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 增强视频学习平台 · 宏观经济学</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="theme-light">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <div>
+        <h1>AI 增强视频学习平台 <span class="ver">demo</span></h1>
+        <p id="topic">主题：宏观经济学入门</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="course-select" class="course-select" title="切换课程"></select>
+
+      <!-- Agent / Character 切换（呼应论文 Fig.1 的 Character Selection + OpenMAIC 多 Agent） -->
+      <div class="agent-switch" id="agent-switch"></div>
+
+      <button class="icon-btn" id="btn-import" title="一键导入新视频（YouTube）">⊕</button>
+      <button class="icon-btn" id="btn-immersive" title="沉浸模式">⛶</button>
+      <button class="icon-btn" id="btn-theme" title="切换深色模式">🌙</button>
+      <button class="icon-btn" id="btn-export" title="导出课堂记录">⤓</button>
+
+      <div class="status" id="status">
+        <span class="dot"></span>
+        <span id="status-text">连接中…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：视频 + 白板 -->
+    <section class="video-pane">
+      <div class="video-wrapper" id="video-wrapper">
+        <!-- 由 app.js 根据 video_meta.provider 动态填充：YouTube IFrame / Bilibili iframe / HTML5 video -->
+      </div>
+
+      <div class="now-playing">
+        <div class="np-time">
+          <span id="cur-time">00:00</span>
+          <span class="sep">/</span>
+          <span id="total-time">00:00</span>
+        </div>
+        <div class="np-segment">
+          当前章节：<strong id="seg-title">—</strong>
+          <span class="seg-id" id="seg-id"></span>
+        </div>
+      </div>
+
+      <!-- 知识地图（横向时间轴，每段宽度按时长比例） -->
+      <div class="kmap-wrap">
+        <div class="kmap-head">
+          <span class="kmap-title">🗺 知识地图</span>
+          <span class="kmap-sub" id="kmap-sub">点击任一概念跳转到对应时间段</span>
+          <button class="kmap-toggle" id="kmap-toggle" title="折叠/展开">▾</button>
+        </div>
+        <div class="kmap-track" id="kmap-track"></div>
+      </div>
+
+      <!-- 白板（OpenMAIC 灵感：AI 可主动调用 [DRAW:xxx] 唤起） -->
+      <div id="whiteboard" class="whiteboard collapsed">
+        <div class="wb-header">
+          <span class="wb-icon">🎨</span>
+          <strong id="wb-title">白板</strong>
+          <span class="wb-sub" id="wb-sub">AI 可在解释概念时主动唤起</span>
+          <button class="close-btn" id="wb-close">×</button>
+        </div>
+        <div class="wb-stage" id="wb-stage"></div>
+      </div>
+
+      <!-- PopQuiz 覆盖层（每段结束前自动弹出） -->
+      <div id="popquiz" class="popquiz hidden">
+        <div class="popquiz-card">
+          <div class="popquiz-head">
+            <span class="popquiz-badge">⏸ 形成性评估</span>
+            <span class="popquiz-seg" id="popquiz-seg"></span>
+            <button class="close-btn" id="popquiz-skip">跳过</button>
+          </div>
+          <div id="popquiz-body"></div>
+          <div class="popquiz-foot">
+            <button id="popquiz-continue" disabled>答完后继续 ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主动干预弹窗 -->
+      <div id="proactive" class="proactive hidden">
+        <div class="proactive-header">
+          <span class="badge">主动干预</span>
+          <strong id="proactive-title"></strong>
+          <button class="close-btn" id="proactive-close">×</button>
+        </div>
+        <p id="proactive-msg"></p>
+        <div class="proactive-actions">
+          <button id="proactive-answer">去 Chat 回答</button>
+          <button id="proactive-skip" class="ghost">稍后再说</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：Tab 区 -->
+    <aside class="tutor-pane">
+      <nav class="tabs">
+        <button class="tab active" data-tab="tutor">Tutor</button>
+        <button class="tab" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="quiz">Quiz</button>
+        <button class="tab" data-tab="flash">Flashcards</button>
+        <button class="tab" data-tab="ts">Timestamps</button>
+      </nav>
+
+      <!-- Tutor -->
+      <div class="tab-panel active" id="panel-tutor">
+        <div class="card">
+          <div class="card-title">📍 你在看什么</div>
+          <h3 id="tutor-seg-title">—</h3>
+          <p id="tutor-seg-summary" class="muted"></p>
+          <div class="chips" id="tutor-concepts"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 学习目标</div>
+          <ul id="tutor-objectives"></ul>
+        </div>
+        <div class="card">
+          <div class="card-title">💡 苏格拉底式提问 · 即将触发</div>
+          <ul id="tutor-prompts" class="prompt-list"></ul>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div class="tab-panel" id="panel-chat">
+        <div id="chat-log" class="chat-log"></div>
+        <div class="composer">
+          <button class="icon-btn" id="btn-mic" title="语音输入（Web Speech API）">🎙</button>
+          <textarea id="chat-input" rows="2" placeholder="输入你的问题或回答…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <button id="chat-send">发送</button>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="tab-panel" id="panel-quiz">
+        <div class="card">
+          <div class="card-title">🧪 形成性评估</div>
+          <p class="muted">基于当前章节的小测，回答后立即得到反馈。</p>
+          <button id="quiz-load">载入当前章节的题目</button>
+        </div>
+        <div id="quiz-list"></div>
+      </div>
+
+      <!-- Flashcards -->
+      <div class="tab-panel" id="panel-flash">
+        <div class="card">
+          <div class="card-title">🃏 概念卡片</div>
+          <div id="flash-stage" class="flash-stage" tabindex="0">
+            <div class="flash-front" id="flash-front">点击载入</div>
+            <div class="flash-back hidden" id="flash-back"></div>
+          </div>
+          <div class="flash-controls">
+            <button id="flash-prev" class="ghost">上一张</button>
+            <button id="flash-flip">翻面</button>
+            <button id="flash-next" class="ghost">下一张</button>
+          </div>
+          <div class="flash-mark">
+            <button id="flash-known" class="ghost">✓ 已掌握</button>
+            <button id="flash-review" class="ghost">↻ 待复习</button>
+            <span class="flash-status" id="flash-status"></span>
+          </div>
+          <p class="muted small" id="flash-meta"></p>
+          <p class="muted small" id="flash-stats"></p>
+        </div>
+      </div>
+
+      <!-- Timestamps -->
+      <div class="tab-panel" id="panel-ts">
+        <div class="card">
+          <div class="card-title">⏱ 章节导航</div>
+          <ul id="ts-list" class="ts-list"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 一键导入弹窗 -->
+  <div id="import-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⊕ 一键导入新视频</h2>
+        <button class="close-btn" id="import-close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">YouTube 视频 → 自动下载 mp4 → 拉字幕 → LLM 生成 segments / quiz / 误解 / 卡片 → 注册课程。</p>
+        <label class="form-row"><span>YouTube URL 或 ID</span>
+          <input id="imp-url" placeholder="https://www.youtube.com/watch?v=... 或 11 位 ID" />
+        </label>
+        <label class="form-row"><span>课程 ID（slug）</span>
+          <input id="imp-course-id" placeholder="如 macro-econ-5（仅小写字母数字和短横线）" />
+        </label>
+        <label class="form-row"><span>主题</span>
+          <input id="imp-topic" placeholder="如 宏观经济学入门" />
+        </label>
+        <label class="form-row"><span>标题（可选）</span>
+          <input id="imp-title" placeholder="留空则使用主题" />
+        </label>
+        <pre id="imp-log" class="imp-log hidden"></pre>
+      </div>
+      <div class="modal-actions">
+        <button id="imp-run">开始导入</button>
+        <button id="imp-cancel" class="ghost">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成页（OpenMAIC 灵感：End-of-course summary） -->
+  <div id="summary-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📊 课程总结</h2>
+        <button class="close-btn" id="summary-close">×</button>
+      </div>
+      <div id="summary-body" class="modal-body">
+        <p class="muted">分析中…</p>
+      </div>
+      <div class="modal-actions">
+        <button id="summary-export">导出 Markdown 笔记</button>
+        <button id="summary-restart" class="ghost">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

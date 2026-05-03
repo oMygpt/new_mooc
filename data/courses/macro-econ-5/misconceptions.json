@@ -1,0 +1,73 @@
+[
+  {
+    "id": "recession_is_just_bad_economy",
+    "trigger_keywords": [
+      "衰退",
+      "经济不好",
+      "下滑"
+    ],
+    "trigger_phrases": [
+      "经济不好就是衰退",
+      "GDP下降就是衰退",
+      "经济衰退就是一直不好"
+    ],
+    "misconception": "衰退就是\"经济不好\"，没有精确定义。",
+    "correction_hint": "引导学生思考：经济偶尔小幅波动是正常的吗？如果小幅下跌就算衰退，是否意味着经济随时可能\"被衰退\"？然后介绍两个季度的技术标准。"
+  },
+  {
+    "id": "zero_unemployment_is_goal",
+    "trigger_keywords": [
+      "零失业",
+      "完全就业"
+    ],
+    "trigger_phrases": [
+      "失业率0%才是理想状态",
+      "应该让所有人都找到工作"
+    ],
+    "misconception": "宏观经济政策的理想目标是实现0%失业率。",
+    "correction_hint": "提问：如果所有人都立即找到工作且永不失业，意味着什么？（提示：想想跳槽、毕业找工作、VCR修理工等）然后解释为什么摩擦性和结构性失业必然存在，0%既不可能也不必要。"
+  },
+  {
+    "id": "nominal_gdp_equals_real",
+    "trigger_keywords": [
+      "GDP高低",
+      "经济总量"
+    ],
+    "trigger_phrases": [
+      "中国GDP比日本高所以经济更好",
+      "GDP高了说明经济很强劲"
+    ],
+    "misconception": "比较GDP高低时，名义GDP数值大的国家经济更好。",
+    "correction_hint": "用汽车产量例子引导：5万辆自行车和5万辆汽车GDP数值相同吗？再问：如果A国物价水平是B国的2倍，名义GDP相同，哪个国家实际产出更多？如何消除物价因素？"
+  },
+  {
+    "id": "economics_is_exact_science",
+    "trigger_keywords": [
+      "经济学预测",
+      "经济模型",
+      "经济学家意见"
+    ],
+    "trigger_phrases": [
+      "经济学家说的肯定对",
+      "经济学就是公式算出来的",
+      "模型预测不会错"
+    ],
+    "misconception": "经济学像物理一样是精确科学，模型预测是确定的。",
+    "correction_hint": "提问：如果经济学是精确的，为什么三位经济学家对同一问题会有三种不同答案？引导思考：研究人与研究物理对象的根本区别是什么？经济学面临的特殊挑战是什么？"
+  },
+  {
+    "id": "inflation_only_bad_deflation_only_good",
+    "trigger_keywords": [
+      "通胀",
+      "通缩",
+      "降价"
+    ],
+    "trigger_phrases": [
+      "东西便宜了不是好事吗",
+      "通胀都是有害的",
+      "通缩对消费者有利"
+    ],
+    "misconception": "通胀一定有害，通缩一定有利。",
+    "correction_hint": "引导学生思考：如果预期明天东西更便宜，今天还买吗？企业还愿意生产吗？引导分析通缩的恶性循环机制，说明适度通胀与严重通缩的不同影响。"
+  }
+]

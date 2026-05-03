@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": 75,
+    "segment_id": 1,
+    "type": "concept_check",
+    "title": "微宏观经济学区别",
+    "message": "视频说宏观经济学研究\"整个经济体\"，微观经济学研究的又是什么？想想看，一瓶可乐的价格由谁决定？"
+  },
+  {
+    "timestamp": 245,
+    "segment_id": 3,
+    "type": "concept_check",
+    "title": "衰退的精确含义",
+    "message": "有人说希腊经济不好肯定是衰退了，这说法准确吗？衰退的技术定义需要满足什么条件？希腊2014年的情况算不算衰退？"
+  },
+  {
+    "timestamp": 490,
+    "segment_id": 6,
+    "type": "anti_misconception",
+    "title": "零失业率的可能吗",
+    "message": "如果所有人都找到工作，失业率就是0%了，这不是很好吗？想象一个100%就业的经济，可能发生什么意想不到的问题？"
+  },
+  {
+    "timestamp": 565,
+    "segment_id": 7,
+    "type": "concept_check",
+    "title": "通胀vs通缩判断",
+    "message": "如果超市里所有东西突然都降价了，消费者应该高兴才对，为什么经济学家反而担心？降价和\"经济变好\"能划等号吗？"
+  }
+]

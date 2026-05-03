@@ -1,0 +1,12 @@
+{
+  "default": "macro-econ-5",
+  "courses": [
+    {
+      "id": "macro-econ-5",
+      "title": "Macroeconomics: Crash Course Economics #5",
+      "topic": "宏观经济学入门",
+      "provider": "local",
+      "language": "en"
+    }
+  ]
+}

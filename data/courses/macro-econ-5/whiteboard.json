@@ -1,0 +1,27 @@
+{
+  "circular_flow": {
+    "title": "经济循环流图",
+    "description": "家庭 ↔ 企业 之间，商品/服务 与 货币 反向流动",
+    "svg": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'><rect x='30' y='90' width='100' height='60' rx='8' fill='#e7edff' stroke='#2c5cff'/><text x='80' y='124' text-anchor='middle' font-size='14' fill='#1d2230'>家庭</text><rect x='270' y='90' width='100' height='60' rx='8' fill='#fef3c7' stroke='#d97706'/><text x='320' y='124' text-anchor='middle' font-size='14' fill='#1d2230'>企业</text><path d='M130 105 Q200 70 270 105' stroke='#2c5cff' fill='none' stroke-width='2' marker-end='url(#a)'/><text x='200' y='65' text-anchor='middle' font-size='11' fill='#2c5cff'>劳动 / 资本</text><path d='M270 135 Q200 170 130 135' stroke='#d97706' fill='none' stroke-width='2' marker-end='url(#a)'/><text x='200' y='190' text-anchor='middle' font-size='11' fill='#d97706'>商品 / 服务</text><defs><marker id='a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 z' fill='currentColor'/></marker></defs></svg>"
+  },
+  "gdp_formula": {
+    "title": "GDP 支出法公式",
+    "description": "GDP = C + I + G + (X − M)",
+    "svg": "<svg viewBox='0 0 400 160' xmlns='http://www.w3.org/2000/svg'><text x='200' y='60' text-anchor='middle' font-size='28' font-weight='600' fill='#1d2230'>GDP = C + I + G + (X − M)</text><text x='200' y='100' text-anchor='middle' font-size='12' fill='#6b7280'>消费 + 投资 + 政府支出 + (出口 − 进口)</text><line x1='60' y1='115' x2='340' y2='115' stroke='#e3e6ec'/><text x='100' y='135' text-anchor='middle' font-size='11' fill='#2c5cff'>C 家庭消费</text><text x='180' y='135' text-anchor='middle' font-size='11' fill='#7c3aed'>I 企业投资</text><text x='260' y='135' text-anchor='middle' font-size='11' fill='#d97706'>G 政府支出</text><text x='320' y='135' text-anchor='middle' font-size='11' fill='#047857'>NX 净出口</text></svg>"
+  },
+  "business_cycle": {
+    "title": "经济周期四阶段",
+    "description": "扩张 → 顶点 → 衰退 → 谷底",
+    "svg": "<svg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='180' x2='380' y2='180' stroke='#999'/><line x1='30' y1='20' x2='30' y2='180' stroke='#999'/><text x='15' y='100' font-size='10' fill='#6b7280'>GDP</text><text x='370' y='195' font-size='10' fill='#6b7280'>时间</text><path d='M30 140 Q90 60 150 60 Q210 60 210 60 Q270 140 330 140 Q380 140 380 100' stroke='#2c5cff' fill='none' stroke-width='2.5'/><line x1='30' y1='100' x2='380' y2='100' stroke-dasharray='4,4' stroke='#aaa'/><text x='350' y='95' font-size='10' fill='#aaa'>趋势线</text><circle cx='90' cy='100' r='3' fill='#2c5cff'/><text x='90' y='90' text-anchor='middle' font-size='10' fill='#2c5cff'>扩张</text><circle cx='180' cy='60' r='3' fill='#047857'/><text x='180' y='50' text-anchor='middle' font-size='10' fill='#047857'>顶点</text><circle cx='270' cy='100' r='3' fill='#c2410c'/><text x='270' y='90' text-anchor='middle' font-size='10' fill='#c2410c'>衰退</text><circle cx='340' cy='140' r='3' fill='#7c3aed'/><text x='340' y='160' text-anchor='middle' font-size='10' fill='#7c3aed'>谷底</text></svg>"
+  },
+  "phillips_curve": {
+    "title": "菲利普斯曲线（短期）",
+    "description": "短期内通胀与失业率呈反向关系",
+    "svg": "<svg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='180' x2='380' y2='180' stroke='#999'/><line x1='40' y1='20' x2='40' y2='180' stroke='#999'/><text x='20' y='100' font-size='11' fill='#6b7280'>通胀率</text><text x='340' y='195' font-size='11' fill='#6b7280'>失业率</text><path d='M60 30 Q120 60 200 110 Q280 160 360 175' stroke='#2c5cff' fill='none' stroke-width='2.5'/></svg>"
+  },
+  "policy_tools": {
+    "title": "政策工具箱",
+    "description": "财政政策（政府）vs 货币政策（央行）",
+    "svg": "<svg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'><rect x='20' y='30' width='170' height='150' rx='10' fill='#e7edff' stroke='#2c5cff'/><text x='105' y='55' text-anchor='middle' font-size='13' font-weight='600' fill='#2c5cff'>财政政策</text><text x='105' y='75' text-anchor='middle' font-size='10' fill='#6b7280'>主体：政府</text><text x='105' y='100' text-anchor='middle' font-size='11' fill='#1d2230'>• 政府支出</text><text x='105' y='120' text-anchor='middle' font-size='11' fill='#1d2230'>• 税收</text><text x='105' y='140' text-anchor='middle' font-size='11' fill='#1d2230'>• 转移支付</text><rect x='210' y='30' width='170' height='150' rx='10' fill='#fef3c7' stroke='#d97706'/><text x='295' y='55' text-anchor='middle' font-size='13' font-weight='600' fill='#d97706'>货币政策</text><text x='295' y='75' text-anchor='middle' font-size='10' fill='#6b7280'>主体：中央银行</text><text x='295' y='100' text-anchor='middle' font-size='11' fill='#1d2230'>• 利率</text><text x='295' y='120' text-anchor='middle' font-size='11' fill='#1d2230'>• 公开市场操作</text><text x='295' y='140' text-anchor='middle' font-size='11' fill='#1d2230'>• 准备金率</text></svg>"
+  }
+}
